@@ -16,7 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from voterRegistrationAPI.voterRegistration.views import create_voter, get_voters, get_voter_by_name
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("create_voter/", create_voter, name="create_voter"),
+    path("get_voters/", get_voters, name="get_voters"),
+    path("get_voter/<str:first_name>/<str:last_name>/<str:dob>/", get_voter_by_name, name="get_voter_by_name"),
 ]
